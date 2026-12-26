@@ -72,23 +72,11 @@ two_by_two <- function(panel_data, evaluation_data) {
             evaluation_metadata$analytes,
             evaluation_metadata$qualitative_outcomes
           )
-        ) |>
-        forcats::fct_relevel(
-          crossed_outcomes(
-            evaluation_metadata$analytes,
-            evaluation_metadata$qualitative_outcomes
-          )
         ),
       qualitative_truth =
         .data$qualitative_truth |>
         forcats::as_factor() |>
         forcats::lvls_expand(
-          crossed_outcomes(
-            evaluation_metadata$analytes,
-            panel_metadata$qualitative_outcomes
-          )
-        ) |>
-        forcats::fct_relevel(
           crossed_outcomes(
             evaluation_metadata$analytes,
             panel_metadata$qualitative_outcomes
