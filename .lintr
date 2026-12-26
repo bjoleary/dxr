@@ -1,5 +1,6 @@
 linters: linters_with_defaults(
     line_length_linter(80),
+    pipe_consistency_linter("%>%"),
     indentation_linter = NULL,
     commented_code_linter = NULL
   )
