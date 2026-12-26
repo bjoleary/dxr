@@ -173,3 +173,16 @@ validation_string <- function(input_validation, column_vector) {
     length(column_vector) + 1
   )
 }
+
+#' Round to a multiple of a given accuracy
+#'
+#' Equivalent to \code{plyr::round_any(x, accuracy, f = round)}.
+#'
+#' @param x A numeric vector.
+#' @param accuracy The multiple to round to (e.g. \code{0.1}).
+#'
+#' @return \code{x} rounded to the nearest multiple of \code{accuracy}.
+#' @noRd
+round_to <- function(x, accuracy) {
+  round(x / accuracy) * accuracy
+}

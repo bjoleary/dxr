@@ -17,11 +17,7 @@
 #' )
 lr_pos <- function(sensitivity_estimate, specificity_estimate, digits = 0.1) {
   (sensitivity_estimate / (1 - specificity_estimate)) %>%
-    plyr::round_any(
-      x = .,
-      accuracy = digits,
-      f = round
-    )
+    round_to(accuracy = digits)
 }
 
 #' Negative Likelihood Ratio
@@ -43,9 +39,5 @@ lr_pos <- function(sensitivity_estimate, specificity_estimate, digits = 0.1) {
 #' )
 lr_neg <- function(sensitivity_estimate, specificity_estimate, digits = 0.1) {
   ((1 - sensitivity_estimate) / specificity_estimate) %>%
-    plyr::round_any(
-      x = .,
-      accuracy = digits,
-      f = round
-    )
+    round_to(accuracy = digits)
 }

@@ -124,3 +124,10 @@ test_that("lengthen works", {
 test_that("validation_string works", {
   skip("TODO")
 })
+
+test_that("round_to rounds to the nearest multiple of accuracy", {
+  expect_equal(round_to(0.9426, 0.001), 0.943)
+  expect_equal(round_to(39.04, 0.1), 39.0)
+  expect_equal(round_to(c(1.26, 1.24), 0.1), c(1.3, 1.2))
+  expect_equal(round_to(7, 5), 5)
+})
