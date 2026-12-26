@@ -42,5 +42,51 @@ test_that("calculate_performance works", {
 })
 
 test_that("calculate_performance works with multiple analytes", {
-  skip("TODO")
+  # Start from the example data (IgG and IgM give identical results), then
+  # change one result per analyte so a mix-up between analytes would show.
+  panel <- dxr::example_panel_1
+  evaluation <- dxr::example_evaluation_1
+  truth <-
+    panel$panel_table |>
+    dplyr::select("sample", "analyte", "qualitative_truth")
+  results <-
+    evaluation$evaluation_table |>
+    dplyr::left_join(
+      evaluation$sample_blinding,
+      by = c("sample" = "evaluation_sample_id")
+    ) |>
+    dplyr::left_join(
+      truth,
+      by = c("panel_sample_id" = "sample", "analyte" = "analyte")
+    )
+  # One IgM true positive becomes a false negative: IgM PPA 27/30 -> 26/30
+  igm_tp <-
+    which(
+      results$analyte == "IgM" &
+        results$qualitative_truth == "Positive" &
+        results$qualitative_result == "Positive"
+    )[[1]]
+  # One IgG true negative becomes a false positive: IgG NPA 80/80 -> 79/80
+  igg_tn <-
+    which(
+      results$analyte == "IgG" &
+        results$qualitative_truth == "Negative" &
+        results$qualitative_result == "Negative"
+    )[[1]]
+  evaluation$evaluation_table$qualitative_result[[igm_tp]] <- "Negative"
+  evaluation$evaluation_table$qualitative_result[[igg_tn]] <- "Positive"
+
+  performance <- calculate_performance(panel, evaluation)
+
+  ppa <- performance$ppa
+  npa <- performance$npa
+  expect_setequal(ppa$analyte, c("IgG", "IgM"))
+  expect_setequal(npa$analyte, c("IgG", "IgM"))
+  expect_equal(ppa$ppa_ratio[ppa$analyte == "IgG"], "27/30")
+  expect_equal(ppa$ppa_ratio[ppa$analyte == "IgM"], "26/30")
+  expect_equal(npa$npa_ratio[npa$analyte == "IgG"], "79/80")
+  expect_equal(npa$npa_ratio[npa$analyte == "IgM"], "80/80")
+  expect_equal(ppa$ppa_estimate[ppa$analyte == "IgM"], 26 / 30)
+  expect_equal(npa$npa_estimate[npa$analyte == "IgG"], 79 / 80)
+  expect_equal(nrow(performance$summary), 4)
 })

@@ -812,10 +812,81 @@ test_that("multiple lot numbers results in NA column", {
   )
 })
 
+small_evaluation <- function(
+    semiquantitative_outcomes = NA_character_,
+    quantitative_units = NA_character_) {
+  build_evaluation_sheet(
+    evaluation_name = "Test Evaluation",
+    evaluation_description = "A test...",
+    developer = "Test Developer",
+    assay = "The assay Name",
+    lot_numbers = "20200101",
+    panel_data =
+      build_panel_sheet(
+        panel_name = "Just a test",
+        panel_description = "A test case.",
+        n_samples = 2L,
+        sample_groups = "Samples",
+        sample_matrices = "Serum",
+        analytes = c("IgM", "IgG"),
+        targets = "Spike",
+        qualitative_outcomes = c("Positive", "Negative"),
+        qualitative_comparators = "Authorized NAAT",
+        semiquantitative_outcomes = NA,
+        semiquantitative_comparators = NA,
+        quantitative_units = NA,
+        quantitative_comparators = NA
+      ),
+    panel_data_filepath = NA,
+    analytes = c("IgM", "IgG"),
+    targets = "Spike",
+    qualitative_outcomes = c("Positive", "Negative"),
+    semiquantitative_outcomes = semiquantitative_outcomes,
+    quantitative_units = quantitative_units,
+    randomize = FALSE,
+    blind = FALSE
+  )
+}
+
+metadata_value <- function(evaluation, name) {
+  metadata <- evaluation$evaluation_metadata
+  metadata$value[[which(metadata$name == name)]]
+}
+
 test_that("semiquantitative_outcomes behave as expected", {
-  skip("TODO")
+  without <- small_evaluation()
+  expect_false("semiquantitative_result" %in% names(without$evaluation_table))
+
+  with <- small_evaluation(semiquantitative_outcomes = c("Low", "High"))
+  expect_true("semiquantitative_result" %in% names(with$evaluation_table))
+  expect_type(with$evaluation_table$semiquantitative_result, "character")
+  expect_true(all(is.na(with$evaluation_table$semiquantitative_result)))
+  expect_equal(
+    metadata_value(with, "semiquantitative_outcomes"),
+    c("Low", "High")
+  )
 })
 
 test_that("quantitative_units behaves as expected", {
-  skip("TODO")
+  without <- small_evaluation()
+  expect_false(
+    any(
+      c("quantitative_result", "quantitative_units") %in%
+        names(without$evaluation_table)
+    )
+  )
+
+  with <- small_evaluation(quantitative_units = "AU/mL")
+  expect_true(
+    all(
+      c("quantitative_result", "quantitative_units") %in%
+        names(with$evaluation_table)
+    )
+  )
+  expect_true(all(is.na(with$evaluation_table$quantitative_result)))
+  expect_true(all(with$evaluation_table$quantitative_units == "AU/mL"))
+  expect_equal(metadata_value(with, "quantitative_units"), "AU/mL")
+
+  # Only one unit is allowed
+  expect_error(small_evaluation(quantitative_units = c("AU/mL", "U/mL")))
 })
