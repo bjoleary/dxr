@@ -16,7 +16,7 @@
 #'   digits = 0.01
 #' )
 lr_pos <- function(sensitivity_estimate, specificity_estimate, digits = 0.1) {
-  (sensitivity_estimate / (1 - specificity_estimate)) %>%
+  (sensitivity_estimate / (1 - specificity_estimate)) |>
     round_to(accuracy = digits)
 }
 
@@ -38,6 +38,6 @@ lr_pos <- function(sensitivity_estimate, specificity_estimate, digits = 0.1) {
 #'   digits = 0.01
 #' )
 lr_neg <- function(sensitivity_estimate, specificity_estimate, digits = 0.1) {
-  ((1 - sensitivity_estimate) / specificity_estimate) %>%
+  ((1 - sensitivity_estimate) / specificity_estimate) |>
     round_to(accuracy = digits)
 }

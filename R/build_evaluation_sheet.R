@@ -220,7 +220,7 @@ build_evaluation_sheet <- function(
 
   # Make panel_data$panel_metadata a list for easier access
   panel_metadata <-
-    panel_data$panel_metadata %>%
+    panel_data$panel_metadata |>
     tidyr::pivot_wider()
 
   # Check Compatibility --------------------------------------------------------
@@ -271,11 +271,10 @@ build_evaluation_sheet <- function(
           paste(panel_qual_outcomes_valid, collapse = ", "),
           ". The evaluation outcome(s) that do not match those that are ",
           "valid for this panel (",
-          qualitative_outcomes %>%
-            magrittr::extract(
-              !(qualitative_outcomes %in% panel_qual_outcomes_valid)
-            ) %>%
-              paste(collapse = ", "),
+          qualitative_outcomes[
+            !(qualitative_outcomes %in% panel_qual_outcomes_valid)
+          ] |>
+            paste(collapse = ", "),
           ") will be called as false results."
         )
       )
@@ -294,17 +293,16 @@ build_evaluation_sheet <- function(
   }
 
   # Randomize and blind --------------------------------------------------------
-  all_samples <- panel_data$panel_table$sample %>% unique()
+  all_samples <- panel_data$panel_table$sample |> unique()
   if (randomize == TRUE) {
     all_samples <-
       sample(all_samples)
   }
   if (blind == TRUE) {
     names(all_samples) <-
-      seq_along(all_samples) %>%
-      as.character() %>%
+      seq_along(all_samples) |>
+      as.character() |>
       stringr::str_pad(
-        string = .,
         width = max(nchar(as.character(seq_along(all_samples)))),
         side = c("left"),
         pad = "0"
@@ -333,7 +331,7 @@ build_evaluation_sheet <- function(
       semiquantitative_outcomes = semiquantitative_outcomes,
       quantitative_units = quantitative_units,
       blinded = blind
-    ) %>%
+    ) |>
     tibble::enframe()
 
   evaluation_table <-
@@ -341,7 +339,7 @@ build_evaluation_sheet <- function(
       sample = sample_blinding$evaluation_sample_id,
       analyte = analytes,
       target = targets
-    ) %>%
+    ) |>
     dplyr::mutate(
       datetime_observation = lubridate::as_datetime(NA),
       qualitative_result = NA_character_,
@@ -350,18 +348,18 @@ build_evaluation_sheet <- function(
 
   if (length(lot_numbers) == 1) {
     evaluation_table <-
-      evaluation_table %>%
+      evaluation_table |>
       dplyr::mutate(lot_number = lot_numbers[[1]])
   } else {
     evaluation_table <-
-      evaluation_table %>%
+      evaluation_table |>
       dplyr::mutate(lot_number = NA_character_)
   }
 
   # Add the semiquantitative result column if applicable
   if (!all(is.na(semiquantitative_outcomes))) {
     evaluation_table <-
-      evaluation_table %>%
+      evaluation_table |>
       dplyr::mutate(
         semiquantitative_result = NA_character_
       )
@@ -369,7 +367,7 @@ build_evaluation_sheet <- function(
   # Add the quantitative result column if applicable
   if (!all(is.na(quantitative_units))) {
     evaluation_table <-
-      evaluation_table %>%
+      evaluation_table |>
       dplyr::mutate(
         quantitative_result = NA_complex_,
         quantitative_units = quantitative_units[[1]]
@@ -392,7 +390,7 @@ build_evaluation_sheet <- function(
     )
 
   evaluation_table <-
-    evaluation_table %>%
+    evaluation_table |>
     dplyr::select(
       column_order[column_order %in% colnames(evaluation_table)],
       dplyr::everything() # Just in case...

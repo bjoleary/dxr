@@ -213,7 +213,7 @@ build_panel_sheet <- function(
       semiquantitative_comparators = semiquantitative_comparators,
       quantitative_units = quantitative_units,
       quantitative_comparators = quantitative_comparators
-    ) %>%
+    ) |>
     tibble::enframe()
   sample_id <-
     paste(
@@ -231,7 +231,7 @@ build_panel_sheet <- function(
       sample = sample_id,
       analyte = analytes,
       target = targets
-    ) %>%
+    ) |>
     dplyr::mutate(
       group = NA_character_,
       matrix = NA_character_,
@@ -240,7 +240,7 @@ build_panel_sheet <- function(
   # If there is only one group:
   if (length(sample_groups) == 1) {
     panel_table <-
-      panel_table %>%
+      panel_table |>
       dplyr::mutate(
         group = sample_groups[[1]]
       )
@@ -248,7 +248,7 @@ build_panel_sheet <- function(
   # If there is only one group:
   if (length(sample_matrices) == 1) {
     panel_table <-
-      panel_table %>%
+      panel_table |>
       dplyr::mutate(
         matrix = sample_matrices[[1]]
       )
@@ -257,13 +257,13 @@ build_panel_sheet <- function(
   # Otherwise, use NA_character.
   if (length(qualitative_comparators) == 1) {
     panel_table <-
-      panel_table %>%
+      panel_table |>
       dplyr::mutate(
         qualitative_comparator = qualitative_comparators[[1]]
       )
   } else {
     panel_table <-
-      panel_table %>%
+      panel_table |>
       dplyr::mutate(
         qualitative_comparator = NA_character_
       )
@@ -272,7 +272,7 @@ build_panel_sheet <- function(
   # Add the semiquantitative truth column if applicable
   if (!all(is.na(semiquantitative_outcomes))) {
     panel_table <-
-      panel_table %>%
+      panel_table |>
       dplyr::mutate(
         semiquantitative_truth = NA_character_
       )
@@ -280,13 +280,13 @@ build_panel_sheet <- function(
     # with it. Otherwise, use NA_character.
     if (length(semiquantitative_comparators) == 1) {
       panel_table <-
-        panel_table %>%
+        panel_table |>
         dplyr::mutate(
           semiquantitative_comparator = semiquantitative_comparators[[1]]
         )
     } else {
       panel_table <-
-        panel_table %>%
+        panel_table |>
         dplyr::mutate(
           semiquantitative_comparator = NA_character_
         )
@@ -296,20 +296,20 @@ build_panel_sheet <- function(
   # Add the quantitative truth column if applicable
   if (!all(is.na(quantitative_units))) {
     panel_table <-
-      panel_table %>%
+      panel_table |>
       dplyr::mutate(
         quantitative_truth = NA_complex_,
         quantitative_units = quantitative_units[[1]]
       )
     if (length(quantitative_comparators) == 1) {
       panel_table <-
-        panel_table %>%
+        panel_table |>
         dplyr::mutate(
           quantitative_comparator = quantitative_comparators[[1]]
         )
     } else {
       panel_table <-
-        panel_table %>%
+        panel_table |>
         dplyr::mutate(
           quantitative_comparator = NA_character_
         )

@@ -55,10 +55,10 @@ read_evaluation_data_excel <- function(filepath) {
         col_names = FALSE,
         n_max = 1,
         .name_repair = "universal"
-      ) %>%
+      ) |>
       tidyr::pivot_longer(
         cols = dplyr::everything()
-      ) %>%
+      ) |>
       dplyr::pull(.data$value)
   )
   # Which one is a date?
@@ -93,8 +93,8 @@ read_evaluation_metadata_excel <- function(filepath) {
   # Set aside some rows that should not be touched
   do_not_touch <- c("evaluation_name", "evaluation_description")
   parking_lot <-
-    metadata %>%
-    dplyr::filter(.data$name %in% do_not_touch) %>%
+    metadata |>
+    dplyr::filter(.data$name %in% do_not_touch) |>
     dplyr::mutate(
       value =
         dplyr::case_when(
@@ -104,20 +104,20 @@ read_evaluation_metadata_excel <- function(filepath) {
     )
   # Process the blinded row
   logical_metadata <-
-    metadata %>%
-    dplyr::filter(.data$name == "blinded") %>%
+    metadata |>
+    dplyr::filter(.data$name == "blinded") |>
     dplyr::mutate(value = as.list(as.logical(.data$value)))
   # Process the other rows
   metadata <-
-    metadata %>%
-    dplyr::filter(!(.data$name %in% c(do_not_touch, "blinded"))) %>%
+    metadata |>
+    dplyr::filter(!(.data$name %in% c(do_not_touch, "blinded"))) |>
     dplyr::mutate(
       # Replace "None" with NA
       value = dplyr::case_when(
         .data$value == "None" ~ NA_character_,
         TRUE ~ .data$value
       )
-    ) %>%
+    ) |>
     # # Split strings into vectors by the "; " characters
     dplyr::mutate(
       value =

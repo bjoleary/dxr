@@ -174,9 +174,9 @@ sample_panel <-
 #   filepath = "sample_panel.xlsx"
 # )
 
-sample_panel$panel_metadata %>% 
-  tidyr::pivot_wider() %>%
-  purrr::map(unlist) %>%
+sample_panel$panel_metadata |> 
+  tidyr::pivot_wider() |>
+  purrr::map(unlist) |>
   as.list()
 #> $panel_name
 #> [1] "Example Panel"
@@ -221,21 +221,21 @@ sample_panel$panel_metadata %>%
 # This will be written to excel to facilitate data entry:
 sample_panel$panel_table
 #> # A tibble: 330 × 9
-#>    sample            analyte target group matrix quali…¹ quali…² semiq…³ semiq…⁴
-#>    <chr>             <chr>   <chr>  <chr> <chr>  <chr>   <chr>   <chr>   <chr>  
-#>  1 example_panel_001 IgM     Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#>  2 example_panel_001 IgG     Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#>  3 example_panel_001 Pan-Ig  Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#>  4 example_panel_002 IgM     Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#>  5 example_panel_002 IgG     Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#>  6 example_panel_002 Pan-Ig  Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#>  7 example_panel_003 IgM     Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#>  8 example_panel_003 IgG     Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#>  9 example_panel_003 Pan-Ig  Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#> 10 example_panel_004 IgM     Spike  <NA>  <NA>   <NA>    <NA>    <NA>    Compar…
-#> # … with 320 more rows, and abbreviated variable names ¹​qualitative_truth,
-#> #   ²​qualitative_comparator, ³​semiquantitative_truth,
-#> #   ⁴​semiquantitative_comparator
+#>    sample   analyte target group matrix qualitative_truth qualitative_comparator
+#>    <chr>    <chr>   <chr>  <chr> <chr>  <chr>             <chr>                 
+#>  1 example… IgM     Spike  <NA>  <NA>   <NA>              <NA>                  
+#>  2 example… IgG     Spike  <NA>  <NA>   <NA>              <NA>                  
+#>  3 example… Pan-Ig  Spike  <NA>  <NA>   <NA>              <NA>                  
+#>  4 example… IgM     Spike  <NA>  <NA>   <NA>              <NA>                  
+#>  5 example… IgG     Spike  <NA>  <NA>   <NA>              <NA>                  
+#>  6 example… Pan-Ig  Spike  <NA>  <NA>   <NA>              <NA>                  
+#>  7 example… IgM     Spike  <NA>  <NA>   <NA>              <NA>                  
+#>  8 example… IgG     Spike  <NA>  <NA>   <NA>              <NA>                  
+#>  9 example… Pan-Ig  Spike  <NA>  <NA>   <NA>              <NA>                  
+#> 10 example… IgM     Spike  <NA>  <NA>   <NA>              <NA>                  
+#> # ℹ 320 more rows
+#> # ℹ 2 more variables: semiquantitative_truth <chr>,
+#> #   semiquantitative_comparator <chr>
 ```
 
 Excel’s input validation features are used as data is entered. The valid
@@ -291,9 +291,9 @@ evaluation_one <-
 # )
 
 # Evaluation metadata:
-evaluation_one$evaluation_metadata %>% 
-    tidyr::pivot_wider() %>%
-    purrr::map(unlist) %>%
+evaluation_one$evaluation_metadata |> 
+    tidyr::pivot_wider() |>
+    purrr::map(unlist) |>
     as.list()
 #> $evaluation_name
 #> [1] "Example Evaluation"
@@ -343,25 +343,25 @@ evaluation_one$sample_blinding
 #>  8 example_panel_008    example_panel_008
 #>  9 example_panel_009    example_panel_009
 #> 10 example_panel_010    example_panel_010
-#> # … with 100 more rows
+#> # ℹ 100 more rows
 
 # This will be written to excel to facilitate data entry:
 evaluation_one$evaluation_table
 #> # A tibble: 330 × 7
-#>    sample            analyte target lot_nu…¹ datetime_observat…² quali…³ notes…⁴
-#>    <chr>             <chr>   <chr>  <chr>    <dttm>              <chr>   <chr>  
-#>  1 example_panel_001 IgM     Spike  20200101 NA                  <NA>    <NA>   
-#>  2 example_panel_001 IgG     Spike  20200101 NA                  <NA>    <NA>   
-#>  3 example_panel_001 Pan-Ig  Spike  20200101 NA                  <NA>    <NA>   
-#>  4 example_panel_002 IgM     Spike  20200101 NA                  <NA>    <NA>   
-#>  5 example_panel_002 IgG     Spike  20200101 NA                  <NA>    <NA>   
-#>  6 example_panel_002 Pan-Ig  Spike  20200101 NA                  <NA>    <NA>   
-#>  7 example_panel_003 IgM     Spike  20200101 NA                  <NA>    <NA>   
-#>  8 example_panel_003 IgG     Spike  20200101 NA                  <NA>    <NA>   
-#>  9 example_panel_003 Pan-Ig  Spike  20200101 NA                  <NA>    <NA>   
-#> 10 example_panel_004 IgM     Spike  20200101 NA                  <NA>    <NA>   
-#> # … with 320 more rows, and abbreviated variable names ¹​lot_number,
-#> #   ²​datetime_observation, ³​qualitative_result, ⁴​notes_and_anomalies
+#>    sample      analyte target lot_number datetime_observation qualitative_result
+#>    <chr>       <chr>   <chr>  <chr>      <dttm>               <chr>             
+#>  1 example_pa… IgM     Spike  20200101   NA                   <NA>              
+#>  2 example_pa… IgG     Spike  20200101   NA                   <NA>              
+#>  3 example_pa… Pan-Ig  Spike  20200101   NA                   <NA>              
+#>  4 example_pa… IgM     Spike  20200101   NA                   <NA>              
+#>  5 example_pa… IgG     Spike  20200101   NA                   <NA>              
+#>  6 example_pa… Pan-Ig  Spike  20200101   NA                   <NA>              
+#>  7 example_pa… IgM     Spike  20200101   NA                   <NA>              
+#>  8 example_pa… IgG     Spike  20200101   NA                   <NA>              
+#>  9 example_pa… Pan-Ig  Spike  20200101   NA                   <NA>              
+#> 10 example_pa… IgM     Spike  20200101   NA                   <NA>              
+#> # ℹ 320 more rows
+#> # ℹ 1 more variable: notes_and_anomalies <chr>
 ```
 
 If you set `randomize` and/or `blind` to `TRUE`, the software will
@@ -393,27 +393,26 @@ generates the un-blinded line data table.
 score_evaluation(
   panel_data = dxr::example_panel_1,
   evaluation_data = dxr::example_evaluation_1
-) %>% print()
+) |> print()
 #> # A tibble: 220 × 17
-#>    panel_sampl…¹ evalu…² lot_n…³ matrix group analyte evalu…⁴ datetime…⁵ quali…⁶
-#>    <chr>         <chr>   <chr>   <chr>  <chr> <chr>   <chr>   <date>     <chr>  
-#>  1 C0001         C0001   E20033… Serum  Nega… IgM     Spike   2020-04-21 Negati…
-#>  2 C0001         C0001   E20033… Serum  Nega… IgG     Spike   2020-04-21 Negati…
-#>  3 C0002         C0002   E20033… Serum  Nega… IgM     Spike   2020-04-21 Negati…
-#>  4 C0002         C0002   E20033… Serum  Nega… IgG     Spike   2020-04-21 Negati…
-#>  5 C0004         C0004   E20033… Plasma Nega… IgM     Spike   2020-04-21 Negati…
-#>  6 C0004         C0004   E20033… Plasma Nega… IgG     Spike   2020-04-21 Negati…
-#>  7 C0005         C0005   E20033… Plasma Nega… IgM     Spike   2020-04-21 Negati…
-#>  8 C0005         C0005   E20033… Plasma Nega… IgG     Spike   2020-04-21 Negati…
-#>  9 C0008         C0008   E20033… Plasma Nega… IgM     Spike   2020-04-21 Negati…
-#> 10 C0008         C0008   E20033… Plasma Nega… IgG     Spike   2020-04-21 Negati…
-#> # … with 210 more rows, 8 more variables: qualitative_truth <chr>,
-#> #   qualitative_match <lgl>, qualitative_outcome_strict <chr>,
-#> #   semiquantitative_truth <chr>, notes_and_anomalies <chr>,
-#> #   comparator_target <chr>, qualitative_comparator <chr>,
-#> #   semiquantitative_comparator <chr>, and abbreviated variable names
-#> #   ¹​panel_sample_id, ²​evaluation_sample_id, ³​lot_number, ⁴​evaluation_target,
-#> #   ⁵​datetime_observation, ⁶​qualitative_result
+#>    panel_sample_id evaluation_sample_id lot_number matrix group     analyte
+#>    <chr>           <chr>                <chr>      <chr>  <chr>     <chr>  
+#>  1 C0001           C0001                E200330DT  Serum  Negatives IgM    
+#>  2 C0001           C0001                E200330DT  Serum  Negatives IgG    
+#>  3 C0002           C0002                E200330DT  Serum  Negatives IgM    
+#>  4 C0002           C0002                E200330DT  Serum  Negatives IgG    
+#>  5 C0004           C0004                E200330DT  Plasma Negatives IgM    
+#>  6 C0004           C0004                E200330DT  Plasma Negatives IgG    
+#>  7 C0005           C0005                E200330DT  Plasma Negatives IgM    
+#>  8 C0005           C0005                E200330DT  Plasma Negatives IgG    
+#>  9 C0008           C0008                E200330DT  Plasma Negatives IgM    
+#> 10 C0008           C0008                E200330DT  Plasma Negatives IgG    
+#> # ℹ 210 more rows
+#> # ℹ 11 more variables: evaluation_target <chr>, datetime_observation <date>,
+#> #   qualitative_result <chr>, qualitative_truth <chr>, qualitative_match <lgl>,
+#> #   qualitative_outcome_strict <chr>, semiquantitative_truth <chr>,
+#> #   notes_and_anomalies <chr>, comparator_target <chr>,
+#> #   qualitative_comparator <chr>, semiquantitative_comparator <chr>
 ```
 
 You can also generate a standard “two-by-two” style table to understand
@@ -425,22 +424,22 @@ options(knitr.kable.NA = "")
 two_by_two(
   panel_data = dxr::example_panel_1,
   evaluation_data = dxr::example_evaluation_1
-) %>% 
+) |> 
   knitr::kable() 
 ```
 
-| SARS-COV-2 ELISA (IgG)         | IgM+, IgG+ | IgM+, IgG- | IgM-, IgG+ | IgM-, IgG- | Total |
-|:-------------------------------|-----------:|-----------:|-----------:|-----------:|------:|
-| IgM+, IgG+                     |         27 |            |            |            |    27 |
-| IgM+, IgG Borderline           |            |            |            |            |     0 |
-| IgM+, IgG-                     |            |            |            |            |     0 |
-| IgM Borderline, IgG+           |            |            |            |            |     0 |
-| IgM Borderline, IgG Borderline |          2 |            |            |            |     2 |
-| IgM Borderline, IgG-           |            |            |            |            |     0 |
-| IgM-, IgG+                     |            |            |            |            |     0 |
-| IgM-, IgG Borderline           |            |            |            |            |     0 |
-| IgM-, IgG-                     |          1 |            |            |         80 |    81 |
-| Total                          |         30 |          0 |          0 |         80 |   110 |
+| SARS-COV-2 ELISA (IgG) | IgM+, IgG+ | IgM+, IgG- | IgM-, IgG+ | IgM-, IgG- | Total |
+|:---|---:|---:|---:|---:|---:|
+| IgM+, IgG+ | 27 |  |  |  | 27 |
+| IgM+, IgG Borderline |  |  |  |  | 0 |
+| IgM+, IgG- |  |  |  |  | 0 |
+| IgM Borderline, IgG+ |  |  |  |  | 0 |
+| IgM Borderline, IgG Borderline | 2 |  |  |  | 2 |
+| IgM Borderline, IgG- |  |  |  |  | 0 |
+| IgM-, IgG+ |  |  |  |  | 0 |
+| IgM-, IgG Borderline |  |  |  |  | 0 |
+| IgM-, IgG- | 1 |  |  | 80 | 81 |
+| Total | 30 | 0 | 0 | 80 | 110 |
 
 And, finally, you can calculate summary statistics using
 `calculate_performance()`. This will return a list of three tables: one
@@ -450,9 +449,8 @@ such as adding prevalence estimates to PPV and NPV can be calculated and
 better configuring the sort order of the analytes.
 
 ``` r
-calculate_performance(dxr::example_panel_1, dxr::example_evaluation_1) %>% 
-  magrittr::extract2("summary") %>% 
-  dplyr::rename_all(snakecase::to_title_case) %>% 
+calculate_performance(dxr::example_panel_1, dxr::example_evaluation_1)$summary |> 
+  dplyr::rename_all(snakecase::to_title_case) |> 
   knitr::kable() 
 ```
 

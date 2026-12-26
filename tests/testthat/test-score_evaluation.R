@@ -5,34 +5,34 @@ test_that("scoring evaluations works", {
       evaluation_data = test_eval
     )
   expect_equal(
-    object =  test_eval_outcomes$qualitative_match %>% sum(),
+    object =  test_eval_outcomes$qualitative_match |> sum(),
     expected = 107
   )
   expect_equal(
     object =
-      test_eval_outcomes$qualitative_outcome_strict %>%
-      stringr::str_detect("True Negative") %>%
+      test_eval_outcomes$qualitative_outcome_strict |>
+      stringr::str_detect("True Negative") |>
       sum(),
     expected = 80
   )
   expect_equal(
     object =
-      test_eval_outcomes$qualitative_outcome_strict %>%
-      stringr::str_detect("True Positive") %>%
+      test_eval_outcomes$qualitative_outcome_strict |>
+      stringr::str_detect("True Positive") |>
       sum(),
     expected = 27
   )
   expect_equal(
     object =
-      test_eval_outcomes$qualitative_outcome_strict %>%
-      stringr::str_detect("False Negative") %>%
+      test_eval_outcomes$qualitative_outcome_strict |>
+      stringr::str_detect("False Negative") |>
       sum(),
     expected = 3
   )
   expect_equal(
     object =
-      test_eval_outcomes$qualitative_outcome_strict %>%
-      stringr::str_detect("False Positive") %>%
+      test_eval_outcomes$qualitative_outcome_strict |>
+      stringr::str_detect("False Positive") |>
       sum(),
     expected = 0
   )

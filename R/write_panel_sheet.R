@@ -32,8 +32,8 @@ write_panel_sheet <- function(panel_sheet_data, filepath, method = "excel") {
 #'
 panel_sheet_excel_method <- function(panel_sheet_data) {
   metadata <-
-    panel_sheet_data$panel_metadata %>%
-    tidyr::pivot_wider() %>%
+    panel_sheet_data$panel_metadata |>
+    tidyr::pivot_wider() |>
     as.list()
 
   # Set up styles --------------------------------------------------------------
@@ -273,34 +273,34 @@ panel_sheet_excel_method <- function(panel_sheet_data) {
   # Not. Elegant. Don't judge, okay?
   # Make a vector for each input to validate
   analyte_validation <-
-    metadata$analytes %>%
+    metadata$analytes |>
     unlist()
   target_validation <-
-    metadata$targets %>%
+    metadata$targets |>
     unlist()
   group_validation <-
-    metadata$sample_groups %>%
+    metadata$sample_groups |>
     unlist()
   matrix_validation  <-
-    metadata$sample_matrices %>%
+    metadata$sample_matrices |>
     unlist()
   qual_truth_validation <-
-    metadata$qualitative_outcomes %>%
+    metadata$qualitative_outcomes |>
     unlist()
   qual_comparator_validation <-
-    metadata$qualitative_comparators %>%
+    metadata$qualitative_comparators |>
     unlist()
   semi_truth_validation <-
-    metadata$semiquantitative_outcomes %>%
+    metadata$semiquantitative_outcomes |>
     unlist()
   semi_comparator_validation <-
-    metadata$semiquantitative_comparators %>%
+    metadata$semiquantitative_comparators |>
     unlist()
   quant_units_validation <-
-    metadata$quantitative_units %>%
+    metadata$quantitative_units |>
     unlist()
   quant_comparator_validation <-
-    metadata$quantitative_comparators %>%
+    metadata$quantitative_comparators |>
     unlist()
 
   # Find the length of the longest vector
