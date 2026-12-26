@@ -341,7 +341,7 @@ build_evaluation_sheet <- function(
       target = targets
     ) |>
     dplyr::mutate(
-      datetime_observation = lubridate::as_datetime(NA),
+      datetime_observation = as.POSIXct(NA_real_, tz = "UTC"),
       qualitative_result = NA_character_,
       notes_and_anomalies = NA_character_
     )

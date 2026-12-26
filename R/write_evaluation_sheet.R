@@ -634,11 +634,11 @@ evaluation_sheet_excel_method <- function(evaluation_sheet_data) {
       c(
         # We probably don't want observations in the ludicrous past of future.
         # Let's start at Unix time, because, why not?
-        lubridate::ymd_hms("1970-01-01 00:00:00"),
+        as.POSIXct("1970-01-01 00:00:00", tz = "UTC"),
         # And anything entered in a future century is probably invalid as
         # well. I mean, if this becomes a problem, this and Excel have some
         # staying power!
-        lubridate::ymd_hms("2100-01-01 00:00:00")
+        as.POSIXct("2100-01-01 00:00:00", tz = "UTC")
       ),
     allowBlank = TRUE,
     showInputMsg = TRUE,

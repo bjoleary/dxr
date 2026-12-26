@@ -29,7 +29,6 @@ Imports:
     snakecase,
     openxlsx,
     readxl,
-    lubridate,
     tidyselect,
     purrr,
     forcats,

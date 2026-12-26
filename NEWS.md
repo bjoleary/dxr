@@ -2,7 +2,7 @@
 
 * Switched to the native pipe (`|>`) and now require R >= 4.1.0. dxr no longer re-exports magrittr's `%>%`.
 
-* Removed the dependencies on plyr (retired) and magrittr.
+* Removed the dependencies on plyr (retired), magrittr, and lubridate.
 
 * Updated linting and GitHub Actions workflows.
 
