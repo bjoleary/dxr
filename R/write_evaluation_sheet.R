@@ -36,8 +36,8 @@ write_evaluation_sheet <- function(evaluation_sheet_data, filepath,
 #'
 evaluation_sheet_excel_method <- function(evaluation_sheet_data) {
   metadata <-
-    evaluation_sheet_data$evaluation_metadata %>%
-    tidyr::pivot_wider() %>%
+    evaluation_sheet_data$evaluation_metadata |>
+    tidyr::pivot_wider() |>
     as.list()
 
   # Set up styles --------------------------------------------------------------
@@ -389,22 +389,22 @@ evaluation_sheet_excel_method <- function(evaluation_sheet_data) {
   # Not. Elegant. Don't judge, okay?
   # Make a vector for each input to validate
   analyte_validation <-
-    metadata$analytes %>%
+    metadata$analytes |>
     unlist()
   target_validation <-
-    metadata$targets %>%
+    metadata$targets |>
     unlist()
   lot_validation <-
-    metadata$lot_numbers %>%
+    metadata$lot_numbers |>
     unlist()
   qual_result_validation <-
-    metadata$qualitative_outcomes %>%
+    metadata$qualitative_outcomes |>
     unlist()
   semi_result_validation <-
-    metadata$semiquantitative_outcomes %>%
+    metadata$semiquantitative_outcomes |>
     unlist()
   quant_units_validation <-
-    metadata$quantitative_units %>%
+    metadata$quantitative_units |>
     unlist()
 
   # Find the length of the longest vector
@@ -634,11 +634,11 @@ evaluation_sheet_excel_method <- function(evaluation_sheet_data) {
       c(
         # We probably don't want observations in the ludicrous past of future.
         # Let's start at Unix time, because, why not?
-        lubridate::ymd_hms("1970-01-01 00:00:00"),
+        as.POSIXct("1970-01-01 00:00:00", tz = "UTC"),
         # And anything entered in a future century is probably invalid as
         # well. I mean, if this becomes a problem, this and Excel have some
         # staying power!
-        lubridate::ymd_hms("2100-01-01 00:00:00")
+        as.POSIXct("2100-01-01 00:00:00", tz = "UTC")
       ),
     allowBlank = TRUE,
     showInputMsg = TRUE,

@@ -64,25 +64,25 @@ read_panel_metadata_excel <- function(filepath) {
   # Set aside some rows that should not be touched
   do_not_touch <- c("panel_name", "panel_description")
   parking_lot <-
-    metadata %>%
-    dplyr::filter(.data$name %in% do_not_touch) %>%
+    metadata |>
+    dplyr::filter(.data$name %in% do_not_touch) |>
     dplyr::mutate(value = as.list(as.character(.data$value)))
   # Process the n_samples row
   numeric_metadata <-
-    metadata %>%
-    dplyr::filter(.data$name == "n_samples") %>%
+    metadata |>
+    dplyr::filter(.data$name == "n_samples") |>
     dplyr::mutate(value = as.list(as.integer(.data$value)))
   # Process the other rows
   metadata <-
-    metadata %>%
-    dplyr::filter(!(.data$name %in% c(do_not_touch, "n_samples"))) %>%
+    metadata |>
+    dplyr::filter(!(.data$name %in% c(do_not_touch, "n_samples"))) |>
     dplyr::mutate(
       # Replace "None" with NA
       value = dplyr::case_when(
         .data$value == "None" ~ NA_character_,
         TRUE ~ .data$value
         )
-      ) %>%
+      ) |>
     # # Split strings into vectors by the "; " characters
     dplyr::mutate(
       value =

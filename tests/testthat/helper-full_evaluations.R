@@ -1,9 +1,10 @@
-# Download and read the data ---------------------------------------------------
-url_root <- "https://www.accessdata.fda.gov/cdrh_docs/presentations/maf/"
-# A Panel 1 evaluation:
+# Read the data ----------------------------------------------------------------
+# A Panel 1 evaluation, saved from FDA (downloaded 2026-12-27) so the tests
+# do not need the network:
+# https://www.accessdata.fda.gov/cdrh_docs/presentations/maf/maf3246-a001.csv
 ex_eval <-
   readr::read_csv(
-    file = paste0(url_root, "maf3246-a001.csv"),
+    file = testthat::test_path("testdata", "maf3246-a001.csv"),
     col_types =
       readr::cols(
         date_performed = readr::col_date(format = ""),
@@ -13,7 +14,7 @@ ex_eval <-
     )
 
 nci_sero_panel_1_details <-
-  ex_eval %>%
+  ex_eval |>
   dplyr::select(
     sample = "sample_id",
     "group",
@@ -21,23 +22,22 @@ nci_sero_panel_1_details <-
     truth_IgM = "igm_truth",
     truth_IgG = "igg_truth",
     `truth_Pan-Ig` = "antibody_truth"
-  ) %>%
+  ) |>
   tidyr::pivot_longer(
     cols = tidyselect::starts_with("truth_"),
     names_to = "analyte",
     names_prefix = "^truth_",
     values_to = "qualitative_result"
-  ) %>%
+  ) |>
   dplyr::left_join(
-    x = .,
     y =
-      ex_eval %>%
+      ex_eval |>
       dplyr::select(
         sample = "sample_id",
         titer_IgM = "igm_titer",
         titer_IgG = "igg_titer",
         `titer_Pan-Ig` = "pan_titer"
-      ) %>%
+      ) |>
       tidyr::pivot_longer(
         cols = tidyselect::starts_with("titer_"),
         names_to = "analyte",
@@ -88,10 +88,10 @@ nci_1$panel_table$group <- nci_sero_panel_1_details$group
 nci_1$panel_table$qualitative_truth <-
   nci_sero_panel_1_details$qualitative_result
 nci_1$panel_table$semiquantitative_truth <-
-  nci_sero_panel_1_details$semiquantitative_result %>%
+  nci_sero_panel_1_details$semiquantitative_result |>
   as.character()
 nci_1$panel_table <-
-  nci_1$panel_table %>%
+  nci_1$panel_table |>
   dplyr::mutate(
     qualitative_comparator =
       dplyr::case_when(
@@ -111,9 +111,9 @@ suppressWarnings(
     build_evaluation_sheet(
       evaluation_name = "Test of NCI Panel 1 Evaluation",
       evaluation_description = "Nothing",
-      developer = ex_eval$manufacturer %>% unique(),
-      assay = ex_eval$device %>% unique(),
-      lot_numbers = ex_eval$lot_number %>% unique(),
+      developer = ex_eval$manufacturer |> unique(),
+      assay = ex_eval$device |> unique(),
+      lot_numbers = ex_eval$lot_number |> unique(),
       panel_data = nci_1,
       panel_data_filepath = NA_character_,
       analytes = "IgG",

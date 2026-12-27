@@ -19,10 +19,10 @@ score_evaluation <- function(panel_data, evaluation_data) {
           x = evaluation_data$sample_blinding,
           y = evaluation_data$evaluation_table,
           by = c("evaluation_sample_id" = "sample")
-        ) %>%
+        ) |>
         dplyr::rename(evaluation_target = "target"),
       y =
-        panel_data$panel_table %>%
+        panel_data$panel_table |>
         dplyr::rename(comparator_target = "target"),
       by =
         c(
@@ -59,7 +59,7 @@ score_evaluation <- function(panel_data, evaluation_data) {
   column_order <- column_order[column_order %in% colnames(complete_table)]
 
   complete_table <-
-    complete_table %>%
+    complete_table |>
     dplyr::select(
       dplyr::all_of(column_order),
       dplyr::everything()
@@ -70,7 +70,7 @@ score_evaluation <- function(panel_data, evaluation_data) {
 score_qualitative <- function(results_table) {
   if (!all(results_table$qualitative_truth %in% c("Positive", "Negative"))) {
     unsupported_outcomes <-
-      results_table$qualitative_truth %>%
+      results_table$qualitative_truth |>
       unique()
     unsupported_outcomes <-
       unsupported_outcomes[
@@ -85,11 +85,11 @@ score_qualitative <- function(results_table) {
     )
   }
   results_table <-
-    results_table %>%
+    results_table |>
     dplyr::mutate(
       qualitative_match =
         .data$qualitative_result == .data$qualitative_truth
-    ) %>%
+    ) |>
     dplyr::mutate(
       qualitative_outcome_strict =
         dplyr::case_when(
@@ -114,7 +114,7 @@ score_qualitative <- function(results_table) {
   if ("Unknown" %in% results_table$qualitative_outcome_strict) {
     if (requireNamespace("utils", quietly = TRUE)) {
       problematic_results <-
-        results_table %>%
+        results_table |>
         dplyr::filter(
           .data$qualitative_outcome_strict == "Unknown"
         )

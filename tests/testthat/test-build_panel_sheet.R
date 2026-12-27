@@ -26,26 +26,26 @@ test_that("building a panel sheet works (case 1)", {
     expected = "case_1_1"
   )
   expect_equal(
-    object = case_1$panel_table$analyte %>% unique(),
+    object = case_1$panel_table$analyte |> unique(),
     expected = "SARS-CoV-2 Antigen"
   )
   expect_equal(
-    object = case_1$panel_table$target %>% unique(),
+    object = case_1$panel_table$target |> unique(),
     expected = "RBD"
   )
   expect_equal(
-    object = case_1$panel_table$group %>% unique(),
+    object = case_1$panel_table$group |> unique(),
     expected = "Case 1 Samples"
   )
   expect_equal(
-    object = case_1$panel_table$matrix %>% unique(),
+    object = case_1$panel_table$matrix |> unique(),
     expected = "Sputum"
   )
   expect_true(
     all(is.na(case_1$panel_table$qualitative_truth))
   )
   expect_equal(
-    object = case_1$panel_table$qualitative_comparator %>% unique(),
+    object = case_1$panel_table$qualitative_comparator |> unique(),
     expected = "Authorized NAAT"
   )
 })
@@ -81,11 +81,11 @@ test_that("building a panel sheet works (case 2)", {
     expected = "case_2_5"
   )
   expect_equal(
-    object = case_2$panel_table$analyte %>% unique(),
+    object = case_2$panel_table$analyte |> unique(),
     expected = "SARS-CoV-2 Antigen"
   )
   expect_equal(
-    object = case_2$panel_table$target %>% unique(),
+    object = case_2$panel_table$target |> unique(),
     expected = "RBD"
   )
   expect_true(
@@ -98,25 +98,25 @@ test_that("building a panel sheet works (case 2)", {
     all(is.na(case_2$panel_table$qualitative_truth))
   )
   expect_equal(
-    object = case_2$panel_table$qualitative_comparator %>% unique(),
+    object = case_2$panel_table$qualitative_comparator |> unique(),
     expected = "Authorized NAAT"
   )
   expect_true(
     all(is.na(case_2$panel_table$semiquantitative_truth))
   )
   expect_equal(
-    object = case_2$panel_table$semiquantitative_comparator %>% unique(),
+    object = case_2$panel_table$semiquantitative_comparator |> unique(),
     expected = "Authorized NAAT Ct Values"
   )
   expect_true(
     all(is.na(case_2$panel_table$quantitative_truth))
   )
   expect_equal(
-    object = case_2$panel_table$quantitative_units %>% unique(),
+    object = case_2$panel_table$quantitative_units |> unique(),
     expected = "Unitless"
   )
   expect_equal(
-    object = case_2$panel_table$quantitative_comparator %>% unique(),
+    object = case_2$panel_table$quantitative_comparator |> unique(),
     expected = "Authorized NAAT Ct Values"
   )
 })
@@ -152,11 +152,11 @@ test_that("building a panel sheet works (case 3)", {
     expected = "case_3_05"
   )
   expect_equal(
-    object = case_3$panel_table$analyte %>% unique(),
+    object = case_3$panel_table$analyte |> unique(),
     expected = "SARS-CoV-2 Antigen"
   )
   expect_equal(
-    object = case_3$panel_table$target %>% unique(),
+    object = case_3$panel_table$target |> unique(),
     expected = "RBD"
   )
   expect_true(
@@ -169,7 +169,7 @@ test_that("building a panel sheet works (case 3)", {
     all(is.na(case_3$panel_table$qualitative_truth))
   )
   expect_equal(
-    object = case_3$panel_table$qualitative_comparator %>% unique(),
+    object = case_3$panel_table$qualitative_comparator |> unique(),
     expected = "Authorized NAAT"
   )
   expect_true(
@@ -182,7 +182,7 @@ test_that("building a panel sheet works (case 3)", {
     all(is.na(case_3$panel_table$quantitative_truth))
   )
   expect_equal(
-    object = case_3$panel_table$quantitative_units %>% unique(),
+    object = case_3$panel_table$quantitative_units |> unique(),
     expected = "Unitless"
   )
   expect_true(
@@ -856,4 +856,26 @@ test_that("proper errors are thrown", {
       ),
     regexp = "quantitative_comparators"
   )
+})
+
+test_that("quantitative_truth is numeric when quantitative_units is set", {
+  panel <-
+    build_panel_sheet(
+      panel_name = "Quantitative",
+      panel_description = "A quantitative test case.",
+      n_samples = 2L,
+      sample_groups = "Samples",
+      sample_matrices = "Serum",
+      analytes = "IgG",
+      targets = "Spike",
+      qualitative_outcomes = c("Positive", "Negative"),
+      qualitative_comparators = "Authorized NAAT",
+      semiquantitative_outcomes = NA,
+      semiquantitative_comparators = NA,
+      quantitative_units = "AU/mL",
+      quantitative_comparators = "Reference method"
+    )
+  expect_type(panel$panel_table$quantitative_truth, "double")
+  expect_true(all(is.na(panel$panel_table$quantitative_truth)))
+  expect_true(all(panel$panel_table$quantitative_units == "AU/mL"))
 })

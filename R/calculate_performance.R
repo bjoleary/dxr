@@ -23,14 +23,14 @@ calculate_performance <- function(panel_data, evaluation_data) {
     get_evaluation_metadata(evaluation_data = evaluation_data)
 
   results <-
-    line_data %>%
+    line_data |>
     dplyr::group_by(
       .data$analyte,
       .data$qualitative_outcome_strict,
       .drop = FALSE
-    ) %>%
-    dplyr::tally() %>%
-    dplyr::ungroup() %>%
+    ) |>
+    dplyr::tally() |>
+    dplyr::ungroup() |>
     tidyr::complete(
       analyte = evaluation_metadata$analytes,
       qualitative_outcome_strict =
@@ -39,27 +39,27 @@ calculate_performance <- function(panel_data, evaluation_data) {
           paste("False", panel_metadata$qualitative_outcomes)
         ),
       fill = list("n" = 0)
-    ) %>%
-    dplyr::distinct() %>%
+    ) |>
+    dplyr::distinct() |>
     tidyr::pivot_wider(
       names_from = "qualitative_outcome_strict",
       values_from = "n"
-    ) %>%
-    janitor::clean_names() %>%
+    ) |>
+    janitor::clean_names() |>
     as.list()
 
   ppa <-
     sensitivity(
       true_positives = results$true_positive,
       false_negatives = results$false_negative
-    ) %>%
-    tibble::as_tibble() %>%
+    ) |>
+    tibble::as_tibble() |>
     dplyr::rename_all(
       .funs = ~ paste0("ppa_", .x)
-    ) %>%
+    ) |>
     dplyr::bind_cols(
       analyte = results$analyte
-    ) %>%
+    ) |>
     dplyr::select(
       "analyte",
       dplyr::everything()
@@ -69,14 +69,14 @@ calculate_performance <- function(panel_data, evaluation_data) {
     specificity(
       true_negatives = results$true_negative,
       false_positives = results$false_positive
-    ) %>%
-    tibble::as_tibble() %>%
+    ) |>
+    tibble::as_tibble() |>
     dplyr::rename_all(
       .funs = ~ paste0("npa_", .x)
-    ) %>%
+    ) |>
     dplyr::bind_cols(
       analyte = results$analyte
-    ) %>%
+    ) |>
     dplyr::select(
       "analyte",
       dplyr::everything()
@@ -86,26 +86,26 @@ calculate_performance <- function(panel_data, evaluation_data) {
 
   summary <-
     dplyr::bind_rows(
-      ppa %>%
+      ppa |>
         dplyr::select(
           "analyte",
           estimate = tidyselect::ends_with("_string")
-        ) %>%
+        ) |>
         dplyr::mutate(
           performance_measure = paste(.data$analyte, "PPA"),
         ),
-      npa %>%
+      npa |>
         dplyr::select(
           "analyte",
           estimate = tidyselect::ends_with("_string")
-        ) %>%
+        ) |>
         dplyr::mutate(
           performance_measure = paste(.data$analyte, "NPA"),
         )
-    ) %>%
+    ) |>
     # TODO: It would be nice to make sure the sort order matches that used
     # in the panel or the evaluation.
-    dplyr::arrange("analyte") %>%
+    dplyr::arrange("analyte") |>
     dplyr::select(
       "performance_measure",
       "estimate"

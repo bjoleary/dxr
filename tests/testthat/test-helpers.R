@@ -121,6 +121,28 @@ test_that("lengthen works", {
   )
 })
 
-test_that("validation_string works", {
-  skip("TODO")
+test_that("validation_string points at the matching column and its rows", {
+  input_validation <-
+    tibble::tibble(
+      analyte_validation = c("IgM", "IgG", "Pan-Ig"),
+      target_validation = c("Spike", "RBD", NA)
+    )
+  analyte_validation <- c("IgM", "IgG", "Pan-Ig")
+  target_validation <- c("Spike", "RBD")
+  # Data start on row 2, below the header row
+  expect_equal(
+    validation_string(input_validation, analyte_validation),
+    "'input_validation'!$A$2:$A$4"
+  )
+  expect_equal(
+    validation_string(input_validation, target_validation),
+    "'input_validation'!$B$2:$B$3"
+  )
+})
+
+test_that("round_to rounds to the nearest multiple of accuracy", {
+  expect_equal(round_to(0.9426, 0.001), 0.943)
+  expect_equal(round_to(39.04, 0.1), 39.0)
+  expect_equal(round_to(c(1.26, 1.24), 0.1), c(1.3, 1.2))
+  expect_equal(round_to(7, 5), 5)
 })

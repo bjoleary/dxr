@@ -4,12 +4,12 @@ test_that("agreement works", {
     agreement(
       true_calls = test_cases$tp,
       false_calls = test_cases$fn
-    ) %>%
-      tibble::as_tibble() %>%
-      dplyr::rename_with(.fn = ~paste0("ppa_", .)) %>%
+    ) |>
+      tibble::as_tibble() |>
+      dplyr::rename_with(.fn = ~paste0("ppa_", .)) |>
       dplyr::select(-dplyr::contains("two_line")),
     expected =
-      expected_results %>%
+      expected_results |>
       dplyr::select(
         dplyr::contains("ppa_")
       )
@@ -20,12 +20,12 @@ test_that("agreement works", {
     agreement(
       true_calls = test_cases$tn,
       false_calls = test_cases$fp
-    ) %>%
-      tibble::as_tibble() %>%
-      dplyr::rename_with(.fn = ~paste0("npa_", .)) %>%
+    ) |>
+      tibble::as_tibble() |>
+      dplyr::rename_with(.fn = ~paste0("npa_", .)) |>
       dplyr::select(-dplyr::contains("two_line")),
     expected =
-      expected_results %>%
+      expected_results |>
       dplyr::select(
         dplyr::contains("npa_")
       )
@@ -38,12 +38,12 @@ test_that("agreement_fraction works", {
     agreement_fraction(
       numerator = test_cases$tp,
       denominator = test_cases$tp + test_cases$fn
-    ) %>%
-      tibble::as_tibble() %>%
-      dplyr::rename_with(.fn = ~paste0("ppa_", .)) %>%
+    ) |>
+      tibble::as_tibble() |>
+      dplyr::rename_with(.fn = ~paste0("ppa_", .)) |>
       dplyr::select(-dplyr::contains("two_line")),
     expected =
-      expected_results %>%
+      expected_results |>
       dplyr::select(
         dplyr::contains("ppa_")
       )
@@ -54,12 +54,12 @@ test_that("agreement_fraction works", {
     agreement_fraction(
       numerator = test_cases$tn,
       denominator = test_cases$tn + test_cases$fp
-    ) %>%
-      tibble::as_tibble() %>%
-      dplyr::rename_with(.fn = ~paste0("npa_", .)) %>%
+    ) |>
+      tibble::as_tibble() |>
+      dplyr::rename_with(.fn = ~paste0("npa_", .)) |>
       dplyr::select(-dplyr::contains("two_line")),
     expected =
-      expected_results %>%
+      expected_results |>
       dplyr::select(
         dplyr::contains("npa_")
       )
@@ -71,12 +71,12 @@ test_that("sensitivity works", {
     sensitivity(
       true_positives = test_cases$tp,
       false_negatives = test_cases$fn
-    ) %>%
-      tibble::as_tibble() %>%
-      dplyr::rename_with(.fn = ~paste0("ppa_", .)) %>%
+    ) |>
+      tibble::as_tibble() |>
+      dplyr::rename_with(.fn = ~paste0("ppa_", .)) |>
       dplyr::select(-dplyr::contains("two_line")),
     expected =
-      expected_results %>%
+      expected_results |>
       dplyr::select(
         dplyr::contains("ppa_")
       )
@@ -88,12 +88,12 @@ test_that("specificity works", {
     specificity(
       true_negatives = test_cases$tn,
       false_positives = test_cases$fp
-    ) %>%
-      tibble::as_tibble() %>%
-      dplyr::rename_with(.fn = ~paste0("npa_", .)) %>%
+    ) |>
+      tibble::as_tibble() |>
+      dplyr::rename_with(.fn = ~paste0("npa_", .)) |>
       dplyr::select(-dplyr::contains("two_line")),
     expected =
-      expected_results %>%
+      expected_results |>
       dplyr::select(
         dplyr::contains("npa_")
       )
@@ -105,12 +105,12 @@ test_that("sensitivity_fraction works", {
     sensitivity_fraction(
       numerator = test_cases$tp,
       denominator = test_cases$tp + test_cases$fn
-    ) %>%
-      tibble::as_tibble() %>%
-      dplyr::rename_with(.fn = ~paste0("ppa_", .)) %>%
+    ) |>
+      tibble::as_tibble() |>
+      dplyr::rename_with(.fn = ~paste0("ppa_", .)) |>
       dplyr::select(-dplyr::contains("two_line")),
     expected =
-      expected_results %>%
+      expected_results |>
       dplyr::select(
         dplyr::contains("ppa_")
       )
@@ -122,12 +122,12 @@ test_that("specificity_fraction works", {
     specificity_fraction(
       numerator = test_cases$tn,
       denominator = test_cases$tn + test_cases$fp
-    ) %>%
-      tibble::as_tibble() %>%
-      dplyr::rename_with(.fn = ~paste0("npa_", .)) %>%
+    ) |>
+      tibble::as_tibble() |>
+      dplyr::rename_with(.fn = ~paste0("npa_", .)) |>
       dplyr::select(-dplyr::contains("two_line")),
     expected =
-      expected_results %>%
+      expected_results |>
       dplyr::select(
         dplyr::contains("npa_")
       )

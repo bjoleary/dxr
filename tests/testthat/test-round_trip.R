@@ -105,13 +105,13 @@ test_that("round-tripping test_eval works", {
   # to fudge it a bit and change them to character vectors and just compare
   # those.
   eval_data_returned$evaluation_table <-
-    eval_data_returned$evaluation_table %>%
+    eval_data_returned$evaluation_table |>
     dplyr::mutate(
       datetime_observation = as.character(.data$datetime_observation)
     )
   test_eval_expected <- test_eval
   test_eval_expected$evaluation_table <-
-    test_eval_expected$evaluation_table %>%
+    test_eval_expected$evaluation_table |>
     dplyr::mutate(
       datetime_observation = as.character(.data$datetime_observation)
     )

@@ -1,6 +1,6 @@
 Package: dxr
 Title: Diagnostic Product Evaluation in R
-Version: 0.0.0.9011
+Version: 0.0.0.9012
 Authors@R: 
     person(given = "Brendan",
            family = "O'Leary",
@@ -19,11 +19,9 @@ Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.3
+RoxygenNote: 7.3.3
 Imports: 
     dplyr,
-    plyr,
-    magrittr,
     scales,
     stringr,
     tibble,
@@ -31,7 +29,6 @@ Imports:
     snakecase,
     openxlsx,
     readxl,
-    lubridate,
     tidyselect,
     purrr,
     forcats,
@@ -39,4 +36,4 @@ Imports:
 URL: https://github.com/bjoleary/dxr
 BugReports: https://github.com/bjoleary/dxr/issues
 Depends: 
-    R (>= 2.10)
+    R (>= 4.1.0)

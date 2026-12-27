@@ -126,9 +126,9 @@ sample_panel <-
 #   filepath = "sample_panel.xlsx"
 # )
 
-sample_panel$panel_metadata %>% 
-  tidyr::pivot_wider() %>%
-  purrr::map(unlist) %>%
+sample_panel$panel_metadata |> 
+  tidyr::pivot_wider() |>
+  purrr::map(unlist) |>
   as.list()
 
 # This will be written to excel to facilitate data entry:
@@ -182,9 +182,9 @@ evaluation_one <-
 # )
 
 # Evaluation metadata:
-evaluation_one$evaluation_metadata %>% 
-    tidyr::pivot_wider() %>%
-    purrr::map(unlist) %>%
+evaluation_one$evaluation_metadata |> 
+    tidyr::pivot_wider() |>
+    purrr::map(unlist) |>
     as.list()
 
 # This one is not randomized or blinded, so the IDs match:
@@ -221,7 +221,7 @@ data table.
 score_evaluation(
   panel_data = dxr::example_panel_1,
   evaluation_data = dxr::example_evaluation_1
-) %>% print()
+) |> print()
 ```
 
 You can also generate a standard "two-by-two" style table to understand 
@@ -232,7 +232,7 @@ options(knitr.kable.NA = "")
 two_by_two(
   panel_data = dxr::example_panel_1,
   evaluation_data = dxr::example_evaluation_1
-) %>% 
+) |> 
   knitr::kable() 
 ```
 
@@ -244,9 +244,8 @@ adding prevalence estimates to PPV and NPV can be calculated and better
 configuring the sort order of the analytes. 
 
 ```{r summary_stats}
-calculate_performance(dxr::example_panel_1, dxr::example_evaluation_1) %>% 
-  magrittr::extract2("summary") %>% 
-  dplyr::rename_all(snakecase::to_title_case) %>% 
+calculate_performance(dxr::example_panel_1, dxr::example_evaluation_1)$summary |> 
+  dplyr::rename_all(snakecase::to_title_case) |> 
   knitr::kable() 
 ```
 ## Roadmap and other notes

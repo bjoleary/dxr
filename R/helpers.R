@@ -9,9 +9,9 @@
 #' @return The panel metadata as a list.
 #'
 get_panel_metadata <- function(panel_data) {
-  panel_data$panel_metadata %>%
-    tidyr::pivot_wider() %>%
-    purrr::map(unlist) %>%
+  panel_data$panel_metadata |>
+    tidyr::pivot_wider() |>
+    purrr::map(unlist) |>
     as.list()
 }
 
@@ -26,9 +26,9 @@ get_panel_metadata <- function(panel_data) {
 #' @return The evaluation metadata as a list.
 #'
 get_evaluation_metadata <- function(evaluation_data) {
-  evaluation_data$evaluation_metadata %>%
-    tidyr::pivot_wider() %>%
-    purrr::map(unlist) %>%
+  evaluation_data$evaluation_metadata |>
+    tidyr::pivot_wider() |>
+    purrr::map(unlist) |>
     as.list()
 }
 
@@ -45,9 +45,8 @@ replace_pos_neg <- function(string) {
     string = string,
     pattern = "\\sNegative",
     replacement = "-"
-  ) %>%
+  ) |>
     stringr::str_replace_all(
-      string = .,
       pattern = "\\sPositive",
       replacement = "+"
     )
@@ -71,11 +70,12 @@ crossed_outcomes <- function(analytes, qualitative_outcomes) {
   # TODO: Take a look at simplifying this. But only after you write some good
   # unit tests, okay?
   # All individual analyte outcomes
-  tidyr::expand_grid(
-    analytes,
-    qualitative_outcomes
-  ) %>%
-  tidyr::unite(col = "outcome", sep = " ") %>%
+  outcomes_by_analyte <-
+    tidyr::expand_grid(
+      analytes,
+      qualitative_outcomes
+    ) |>
+    tidyr::unite(col = "outcome", sep = " ") |>
     # At this point, we have a single column tibble, with the column named
     # outcome that is a character vector of analytes and outcomes, such as
     # "IgM Positive", "IgG Positive", "IgM Negative", "IgG Negative"
@@ -86,35 +86,35 @@ crossed_outcomes <- function(analytes, qualitative_outcomes) {
           string = .data$outcome,
           pattern = stringr::regex(paste(analytes, collapse = "|"))
         )
-    ) %>%
+    ) |>
     tidyr::pivot_longer(
       cols = "analytes"
-    ) %>%
+    ) |>
     # I'm honestly not sure we needed to do that, but this function seems to be
     # working, so...
     tidyr::pivot_wider(
       names_from = "value",
       values_from = "outcome",
       values_fn = list
-    ) %>%
+    ) |>
   # Okay, now we have a tibble with a name column, which just has "analyte" in
   # it, and a column for each analyte. Each analyte column contains a list,
   # like c("IgM Positive", "IgM Negative") in an IgM column. Let's unnest those.
     tidyr::unnest(
       cols = tidyselect::all_of(analytes)
-    ) %>%
+    ) |>
   # Alright, now we have a row for each outcome type. Let's get rid of the
   # name column.
     dplyr::select(
       -"name"
-    ) %>%
-    # Now cross all the values in the table, expanding their permutations to
-    # include things like "IgM Positive, IgG Negative":
-    tidyr::expand_grid(!!!.) %>%
+    )
+  # Now cross all the values in the table, expanding their permutations to
+  # include things like "IgM Positive, IgG Negative":
+  tidyr::expand_grid(!!!outcomes_by_analyte) |>
     # Paste all the columns together
-    tidyr::unite(col = "outcomes", sep = ", ") %>%
+    tidyr::unite(col = "outcomes", sep = ", ") |>
     # Pull out the result to a character vector
-    dplyr::pull("outcomes") %>%
+    dplyr::pull("outcomes") |>
     # Cool. Now we have a character vector with all the possible outcomes
     # for each sample, including all analytes.
     # Replace the words positive and negative with symbols
@@ -172,4 +172,17 @@ validation_string <- function(input_validation, column_vector) {
     "$",
     length(column_vector) + 1
   )
+}
+
+#' Round to a multiple of a given accuracy
+#'
+#' Equivalent to \code{plyr::round_any(x, accuracy, f = round)}.
+#'
+#' @param x A numeric vector.
+#' @param accuracy The multiple to round to (e.g. \code{0.1}).
+#'
+#' @return \code{x} rounded to the nearest multiple of \code{accuracy}.
+#' @noRd
+round_to <- function(x, accuracy) {
+  round(x / accuracy) * accuracy
 }
