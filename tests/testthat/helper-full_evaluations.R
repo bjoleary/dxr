@@ -1,9 +1,10 @@
-# Download and read the data ---------------------------------------------------
-url_root <- "https://www.accessdata.fda.gov/cdrh_docs/presentations/maf/"
-# A Panel 1 evaluation:
+# Read the data ----------------------------------------------------------------
+# A Panel 1 evaluation, saved from FDA (downloaded 2026-12-27) so the tests
+# do not need the network:
+# https://www.accessdata.fda.gov/cdrh_docs/presentations/maf/maf3246-a001.csv
 ex_eval <-
   readr::read_csv(
-    file = paste0(url_root, "maf3246-a001.csv"),
+    file = testthat::test_path("testdata", "maf3246-a001.csv"),
     col_types =
       readr::cols(
         date_performed = readr::col_date(format = ""),
