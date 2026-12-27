@@ -298,7 +298,7 @@ build_panel_sheet <- function(
     panel_table <-
       panel_table |>
       dplyr::mutate(
-        quantitative_truth = NA_complex_,
+        quantitative_truth = NA_real_,
         quantitative_units = quantitative_units[[1]]
       )
     if (length(quantitative_comparators) == 1) {

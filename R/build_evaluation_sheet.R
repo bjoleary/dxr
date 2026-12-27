@@ -369,7 +369,7 @@ build_evaluation_sheet <- function(
     evaluation_table <-
       evaluation_table |>
       dplyr::mutate(
-        quantitative_result = NA_complex_,
+        quantitative_result = NA_real_,
         quantitative_units = quantitative_units[[1]]
       )
   }

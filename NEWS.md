@@ -4,6 +4,8 @@
 
 * Removed the dependencies on plyr (retired), magrittr, and lubridate.
 
+* `build_panel_sheet()` and `build_evaluation_sheet()` now create `quantitative_truth` and `quantitative_result` as numeric rather than complex.
+
 * Updated linting and GitHub Actions workflows.
 
 # dxr 0.0.0.9011

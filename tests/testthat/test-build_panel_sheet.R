@@ -857,3 +857,25 @@ test_that("proper errors are thrown", {
     regexp = "quantitative_comparators"
   )
 })
+
+test_that("quantitative_truth is numeric when quantitative_units is set", {
+  panel <-
+    build_panel_sheet(
+      panel_name = "Quantitative",
+      panel_description = "A quantitative test case.",
+      n_samples = 2L,
+      sample_groups = "Samples",
+      sample_matrices = "Serum",
+      analytes = "IgG",
+      targets = "Spike",
+      qualitative_outcomes = c("Positive", "Negative"),
+      qualitative_comparators = "Authorized NAAT",
+      semiquantitative_outcomes = NA,
+      semiquantitative_comparators = NA,
+      quantitative_units = "AU/mL",
+      quantitative_comparators = "Reference method"
+    )
+  expect_type(panel$panel_table$quantitative_truth, "double")
+  expect_true(all(is.na(panel$panel_table$quantitative_truth)))
+  expect_true(all(panel$panel_table$quantitative_units == "AU/mL"))
+})

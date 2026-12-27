@@ -883,6 +883,7 @@ test_that("quantitative_units behaves as expected", {
         names(with$evaluation_table)
     )
   )
+  expect_type(with$evaluation_table$quantitative_result, "double")
   expect_true(all(is.na(with$evaluation_table$quantitative_result)))
   expect_true(all(with$evaluation_table$quantitative_units == "AU/mL"))
   expect_equal(metadata_value(with, "quantitative_units"), "AU/mL")
